@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Coach Minceur"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#0d1526"/>
+  <meta name="description" content="Suivi perte de poids — thème cockpit avion. Fonctionne hors ligne."/>
+
+  <title>Coach Minceur ✈</title>
+
+  <link rel="manifest" href="./manifest.json"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"/>
+  <link rel="apple-touch-icon" href="./icon-192.png"/>
+
+  <!-- Google Font (online uniquement, fallback monospace si hors ligne) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap"/>
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    /* ── Base ── */
+    html, body {
+      background: #0d1526;
+      min-height: 100vh;
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+      color: #e8edf5;
+      overscroll-behavior: none;
+    }
+    #root { min-height: 100vh; }
+    #boot {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; color: #f5a623;
+      font-size: 15px; letter-spacing: .18em;
+    }
+
+    /* ── Inputs ── */
+    input, select, textarea, button { font-family: inherit; }
+    input[type="date"], input[type="range"] { accent-color: #f5a623; color-scheme: dark; }
+    select option { background: #1e2d4a; color: #e8edf5; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: #253048; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: #0d1526; }
+
+    /* ── Animation ── */
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Utilitaires ── */
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div id="boot">✈ CHARGEMENT…</div>
+  </div>
+
+  <!-- Libs React embarquées (offline) -->
+  <script src="./react.min.js"></script>
+  <script src="./react-dom.min.js"></script>
+
+  <!-- Application -->
+  <script src="./app.js"></script>
+
+  <!-- Enregistrement du Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('✈ SW enregistré:', reg.scope))
+          .catch(err => console.warn('SW non disponible:', err));
+      });
+    }
+  </script>
+</body>
+</html>
